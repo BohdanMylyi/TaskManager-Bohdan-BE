@@ -12,6 +12,25 @@ export const getTasks = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
+export const getTaskById = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const task: ITask | null = await Task.findById(req.params.id);
+
+    if (!task) {
+      res.status(404).json(appErrors.notFound("Task"));
+
+      return;
+    }
+
+    res.json(task);
+  } catch (error) {
+    handleError(res, error);
+  }
+};
+
 export const createTask = async (
   req: Request,
   res: Response
