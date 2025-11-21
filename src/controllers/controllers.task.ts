@@ -1,14 +1,14 @@
 import { Request, Response } from "express";
 import { Task } from "../models/model.task";
 import { ITask } from "../types/types.task";
-import { handleError } from "../utils/utils.task";
+import { handleError, appErrors } from "../utils/error.utils";
 
 export const getTasks = async (req: Request, res: Response): Promise<void> => {
   try {
     const tasks: ITask[] = await Task.find();
     res.json(tasks);
-  } catch (err) {
-    handleError(res, err);
+  } catch (error) {
+    handleError(res, error);
   }
 };
 
@@ -25,8 +25,8 @@ export const createTask = async (
     };
 
     res.status(201).json(task);
-  } catch (err) {
-    handleError(res, err);
+  } catch (error) {
+    handleError(res, error);
   }
 };
 
@@ -40,13 +40,15 @@ export const updateTask = async (
       req.body,
       { new: true }
     );
+
     if (!updated) {
-      res.status(404).json({ error: "Task not found" });
+      res.status(404).json(appErrors.notFound("Task"));
       return;
     }
+
     res.json(updated);
-  } catch (err) {
-    handleError(res, err);
+  } catch (error) {
+    handleError(res, error);
   }
 };
 
@@ -56,12 +58,14 @@ export const deleteTask = async (
 ): Promise<void> => {
   try {
     const deleted = await Task.findByIdAndDelete(req.params.id);
+
     if (!deleted) {
-      res.status(404).json({ error: "Task not found" });
+      res.status(404).json(appErrors.notFound("Task"));
       return;
     }
+
     res.json({ message: "Task deleted" });
-  } catch (err) {
-    handleError(res, err);
+  } catch (error) {
+    handleError(res, error);
   }
 };

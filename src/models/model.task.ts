@@ -1,11 +1,17 @@
 import mongoose from "mongoose";
+import { TaskStatus } from "../types/types.enums";
 
 const TaskSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     description: { type: String },
-    dueDate: { type: Date },
-    completed: { type: Boolean, default: false },
+    status: { 
+      type: String,
+      enum: Object.values(TaskStatus),
+      default: TaskStatus.Pending,
+    },
+    startDate: { type: Date, default: null },
+    endDate: { type: Date, default: null },
   },
   { timestamps: true }
 );
