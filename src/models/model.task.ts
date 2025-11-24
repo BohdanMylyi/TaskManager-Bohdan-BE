@@ -1,11 +1,11 @@
 import mongoose from "mongoose";
-import { TaskStatus } from "../types/types.enums";
+import { TaskStatus } from "@interfaces/interfaces.enums";
 
 const TaskSchema = new mongoose.Schema(
   {
     title: { type: String, required: true },
     description: { type: String },
-    status: { 
+    status: {
       type: String,
       enum: Object.values(TaskStatus),
       default: TaskStatus.Pending,

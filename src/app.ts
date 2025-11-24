@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import taskRouter from "./routes/routes.task";
+import taskRouter from "@routes/routes.task";
 
 const app = express();
 
