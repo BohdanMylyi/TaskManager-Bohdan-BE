@@ -45,7 +45,6 @@ export const createTask = async (
 
     res.status(201).json(task);
   } catch (error) {
-    console.error(error);
     handleError(res, error);
   }
 };
