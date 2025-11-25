@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { Task } from "../models/model.task";
-import { ITask } from "../types/types.task";
+import { Task } from "@models/model.task";
+import { ITask } from "@interfaces/interfaces.task";
 import { handleError, appErrors } from "../utils/error.utils";
 
 export const getTasks = async (req: Request, res: Response): Promise<void> => {

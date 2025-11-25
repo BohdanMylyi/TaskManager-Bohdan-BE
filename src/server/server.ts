@@ -1,8 +1,8 @@
 import dotenv from "dotenv";
 
-import app from "../app";
-import { DEFAULT_PORT } from './constants'
-import connectDB from "../config/config.db";
+import app from "@app";
+import { DEFAULT_PORT } from '@server/constants'
+import connectDB from "@config/config.db";
 
 dotenv.config();
 
