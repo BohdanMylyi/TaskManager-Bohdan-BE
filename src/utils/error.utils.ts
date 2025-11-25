@@ -8,4 +8,12 @@ export const appErrors = {
   notFound: <T extends string>(item: T) => ({
     error: `${item} not found` as const,
   }),
+
+  internalServerError: () => ({
+    error: "Internal server error" as const,
+  }),
+
+  badRequest: (message: string) => ({
+    error: message,
+  }),
 };

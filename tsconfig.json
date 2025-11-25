@@ -17,7 +17,10 @@
       "@interfaces/*": ["interfaces/*"],
       "@utils/*": ["utils/*"],
       "@server/*": ["server/*"],
-      "@config/*": ["config/*"]
+      "@config/*": ["config/*"],
+      "@enums/*": ["enums/*"],
+      "@validation/*": ["validation/*"],
+      "@middlewares/*": ["middlewares/*"],
     },
   }
 }

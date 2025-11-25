@@ -1,4 +1,4 @@
-import { TaskStatus } from "@interfaces/interfaces.enums";
+import { TaskStatus } from "@enums/task.enums";
 
 export interface ITask {
   _id?: string;
