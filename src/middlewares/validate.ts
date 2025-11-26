@@ -1,9 +1,10 @@
 import { ZodError, ZodTypeAny } from "zod";
-import { Request, Response, NextFunction } from "express";
+import { Request, Response, NextFunction, RequestHandler } from "express";
 import { appErrors } from "@utils/error.utils";
 
 export const validate =
-  (schema: ZodTypeAny) => (req: Request, res: Response, next: NextFunction) => {
+  (schema: ZodTypeAny): RequestHandler =>
+  (req, res, next) => {
     try {
       schema.parse(req.body);
       next();
