@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { TaskStatus } from "@interfaces/interfaces.enums";
+import { TaskStatus } from "@enums/task.enums";
 
 const TaskSchema = new mongoose.Schema(
   {

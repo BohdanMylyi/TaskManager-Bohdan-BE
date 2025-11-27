@@ -1,12 +1,12 @@
-import { TaskStatus } from "@interfaces/interfaces.enums";
+import { TaskStatus } from "@enums/task.enums";
 
 export interface ITask {
   _id?: string;
   title: string;
   description?: string | null;
   status: TaskStatus;
-  startDate?: Date | null;
-  endDate?: Date | null;
+  startDate: Date | null;
+  endDate: Date | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
