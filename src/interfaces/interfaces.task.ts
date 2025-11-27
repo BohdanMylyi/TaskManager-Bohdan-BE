@@ -5,8 +5,8 @@ export interface ITask {
   title: string;
   description?: string | null;
   status: TaskStatus;
-  startDate?: Date | null;
-  endDate?: Date | null;
+  startDate: Date | null;
+  endDate: Date | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
