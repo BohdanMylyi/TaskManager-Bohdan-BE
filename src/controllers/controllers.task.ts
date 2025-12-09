@@ -6,6 +6,8 @@ import { ITask } from "@interfaces/interfaces.task";
 import { handleError, appErrors } from "@utils/error.utils";
 import { taskMessages } from "@controllers/controllers.constants";
 import { parseCSVRowToTask } from "@utils/csv-task.utils";
+import { parseTaskQueryParams } from "@controllers/controllers.utils"
+import { getTasksFromDB } from "@services/task.services";
 
 export interface CSVTaskRow {
   title: string;
@@ -17,8 +19,10 @@ export interface CSVTaskRow {
 
 export const getTasks = async (req: Request, res: Response): Promise<void> => {
   try {
-    const tasks: ITask[] = await Task.find();
-    res.json(tasks);
+    const queryParams = parseTaskQueryParams(req.query);
+    const result = await getTasksFromDB(queryParams);
+
+    res.json(result);
   } catch (error) {
     handleError(res, error);
   }
