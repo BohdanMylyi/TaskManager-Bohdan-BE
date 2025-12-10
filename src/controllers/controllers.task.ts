@@ -1,7 +1,19 @@
 import { Request, Response } from "express";
+import csv from "csv-parser";
+import { Readable } from "stream";
 import { Task } from "@models/model.task";
 import { ITask } from "@interfaces/interfaces.task";
 import { handleError, appErrors } from "@utils/error.utils";
+import { taskMessages } from "@controllers/controllers.constants";
+import { parseCSVRowToTask } from "@utils/csv-task.utils";
+
+export interface CSVTaskRow {
+  title: string;
+  description?: string;
+  status?: string;
+  startDate?: string;
+  endDate?: string;
+}
 
 export const getTasks = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -20,7 +32,7 @@ export const getTaskById = async (
     const task: ITask | null = await Task.findById(req.params.id);
 
     if (!task) {
-      res.status(404).json(appErrors.notFound("Task"));
+      res.status(404).json(appErrors.notFound(taskMessages.notFound));
 
       return;
     }
@@ -61,7 +73,8 @@ export const updateTask = async (
     );
 
     if (!updated) {
-      res.status(404).json(appErrors.notFound("Task"));
+      res.status(404).json(appErrors.notFound(taskMessages.notFound));
+
       return;
     }
 
@@ -79,11 +92,56 @@ export const deleteTask = async (
     const deleted = await Task.findByIdAndDelete(req.params.id);
 
     if (!deleted) {
-      res.status(404).json(appErrors.notFound("Task"));
+      res.status(404).json(appErrors.notFound(taskMessages.notFound));
+
       return;
     }
 
-    res.json({ message: "Task deleted" });
+    res.json({ message: taskMessages.deleted });
+  } catch (error) {
+    handleError(res, error);
+  }
+};
+
+export const uploadTasksFromCSV = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    
+    if (!req.file) {
+      res.status(400).json(appErrors.badRequest(taskMessages.csvRequired));
+
+      return;
+    }
+
+    const rows: CSVTaskRow[] = [];
+
+    const stream = Readable.from(req.file.buffer);
+
+    await new Promise<void>((resolve, reject) => {
+      stream
+        .pipe(csv())
+        .on("data", (row) => rows.push(row))
+        .on("end", resolve)
+        .on("error", reject);
+    });
+
+    if (rows.length === 0) {
+      res.status(400).json(appErrors.badRequest(taskMessages.csvEmpty));
+
+      return;
+    }
+
+    const tasksToInsert = rows.map(parseCSVRowToTask);
+
+    const created = await Task.insertMany(tasksToInsert);
+
+    res.status(201).json({
+      message: taskMessages.imported,
+      imported: created.length,
+      tasks: created,
+    });
   } catch (error) {
     handleError(res, error);
   }
