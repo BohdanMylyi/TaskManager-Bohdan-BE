@@ -10,3 +10,8 @@ export enum ERROR_MESSAGES {
   REQUIRED = "Field is required",
   INVALID_EMAIL = "Invalid email",
 };
+
+export enum SortingValues {
+  asc = 'asc',
+  desc = 'desc'
+}
