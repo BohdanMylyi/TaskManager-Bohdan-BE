@@ -21,6 +21,7 @@
       "@enums/*": ["enums/*"],
       "@validation/*": ["validation/*"],
       "@middlewares/*": ["middlewares/*"],
+      "@services/*": ["services/*"],
     },
   }
 }
