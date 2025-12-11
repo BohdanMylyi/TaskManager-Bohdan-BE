@@ -6,11 +6,11 @@ export const taskMessages = {
   csvEmpty: "CSV file is empty",
 } as const;
 
-export const sortFields = [
-  "createdAt",
-  "updatedAt",
-  "title",
-  "startDate",
-  "endDate",
-  "status",
-];
+export const sortFields = {
+  createdAt: "createdAt",
+  updatedAt: "updatedAt",
+  title: "title",
+  startDate: "startDate",
+  endDate: "endDate",
+  status: "status",
+};

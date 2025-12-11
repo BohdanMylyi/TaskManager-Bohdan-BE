@@ -7,18 +7,21 @@ export interface TaskQueryParams {
   sortBy: string;
   order: SortingValues;
 }
-
 export const parseTaskQueryParams = (query: any): TaskQueryParams => {
-  const page = Math.max(1, parseInt(String(query.page), 10) || 1);
+  const lim: number = 10;
+
+  const page = Math.max(1, parseInt(String(query.page), lim) || 1);
   const limit = Math.max(
     1,
-    Math.min(100, parseInt(String(query.limit), 10) || 10)
+    Math.min(100, parseInt(String(query.limit), lim) || lim)
   );
 
   const sortBy =
-    typeof query.sortBy === "string" && sortFields.includes(query.sortBy)
-      ? query.sortBy
-      : "createdAt";
+  typeof query.sortBy === "string" &&
+  Object.values(sortFields).includes(query.sortBy)
+    ? query.sortBy
+    : sortFields.createdAt;
+
 
   const order =
     String(query.order).toLowerCase() === SortingValues.asc
