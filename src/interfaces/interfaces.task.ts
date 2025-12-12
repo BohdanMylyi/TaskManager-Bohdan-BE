@@ -1,8 +1,9 @@
 import { Document, Types } from "mongoose";
 import { TaskStatus } from "@enums/task.enums";
+import { ObjectId } from "mongoose";
 
 export interface ITask {
-  _id: Types.ObjectId;
+  _id?: string;
   title: string;
   description?: string | null;
   status: TaskStatus;
@@ -12,4 +13,4 @@ export interface ITask {
   updatedAt?: Date;
 }
 
-export type TaskDocument = ITask & Document;
+export type TaskDocument = Omit<ITask, "_id"> & Document;

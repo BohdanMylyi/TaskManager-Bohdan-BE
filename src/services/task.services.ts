@@ -1,10 +1,10 @@
 import { Task } from "@models/model.task";
-import type { TaskDocument } from "@interfaces/interfaces.task";
+import type { ITask } from "@interfaces/interfaces.task";
 import { TaskQueryParams } from "@controllers/controllers.utils";
 import { SortingValues } from "@enums/task.enums";
 
 interface TasksResult {
-  tasks: TaskDocument[];
+  tasks: ITask[];
   total: number;
   totalPages: number;
   page: number;
@@ -19,7 +19,7 @@ export const getTasksFromDB = async ({
 }: TaskQueryParams): Promise<TasksResult> => {
   const sortOrder = order === SortingValues.asc ? 1 : -1;
 
-  const [tasks, total] = await Promise.all([
+  const [tasksDocs, total] = await Promise.all([
     Task.find({})
       .sort({ [sortBy]: sortOrder })
       .skip((page - 1) * limit)
@@ -27,6 +27,11 @@ export const getTasksFromDB = async ({
       .exec(),
     Task.countDocuments({}).exec(),
   ]);
+
+  const tasks: ITask[] = tasksDocs.map(task => ({
+  ...task.toObject(),
+  _id: task._id.toString(),
+}));
 
   return {
     tasks,
