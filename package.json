@@ -4,18 +4,16 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "build": "tsc",
-  "start": "node dist/server/server.js",
-  "dev": "ts-node-dev --respawn --transpile-only -r tsconfig-paths/register src/server/server.ts"
+    "build": "tsc",
+    "start": "node dist/server/server.js",
+    "dev": "ts-node-dev --respawn --transpile-only -r tsconfig-paths/register src/server/server.ts"
   },
-  "keywords": [],
-  "author": "Bohdan Mylyi",
-  "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",
     "csv-parser": "^3.2.0",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
+    "module-alias": "^2.2.3",
     "mongodb": "^7.0.0",
     "mongoose": "^8.20.0",
     "multer": "^2.0.2",
@@ -30,5 +28,19 @@
     "ts-node-dev": "^2.0.0",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.3"
+  },
+  "_moduleAliases": {
+    "@app": "dist/app",
+    "@controllers": "dist/controllers",
+    "@models": "dist/models",
+    "@utils": "dist/utils",
+    "@enums": "dist/enums",
+    "@interfaces": "dist/interfaces",
+    "@server": "dist/server",
+    "@config": "dist/config",
+    "@middlewares": "dist/middlewares",
+    "@services": "dist/services",
+    "@routes": "dist/routes",
+    "@validation": "dist/validation"
   }
 }
