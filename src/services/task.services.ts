@@ -1,9 +1,12 @@
 import { TaskQueryParams } from "@controllers/controllers.utils";
+import { ITask } from "@interfaces/interfaces.task";
 import { SortingValues } from "@enums/task.enums";
 import { Task } from "@models/model.task";
 
+interface TaskDocument extends ITask, Document {}
+
 interface TasksResult {
-  tasks: typeof Task[];
+  tasks: TaskDocument;
   total: number;
   totalPages: number;
   page: number;
