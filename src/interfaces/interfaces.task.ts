@@ -1,8 +1,8 @@
-import { Document } from "mongoose";
+import { Document, Types } from "mongoose";
 import { TaskStatus } from "@enums/task.enums";
 
 export interface ITask {
-  _id: string;
+  _id: Types.ObjectId;
   title: string;
   description?: string | null;
   status: TaskStatus;
