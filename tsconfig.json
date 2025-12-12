@@ -1,14 +1,15 @@
 {
   "compilerOptions": {
     "target": "ES2020",
+    "module": "commonjs",
     "rootDir": "./src",
-    "baseUrl": "./src",
     "outDir": "./dist",
     "strict": true,
     "moduleResolution": "node",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
+    "baseUrl": "./src",
     "paths": {
       "@app": ["app"],
       "@controllers/*": ["controllers/*"],
@@ -21,7 +22,9 @@
       "@enums/*": ["enums/*"],
       "@validation/*": ["validation/*"],
       "@middlewares/*": ["middlewares/*"],
-      "@services/*": ["services/*"],
-    },
-  }
+      "@services/*": ["services/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }
