@@ -1,7 +1,17 @@
-import mongoose from "mongoose";
+import { Schema, model, Document, Model } from "mongoose";
 import { TaskStatus } from "@enums/task.enums";
 
-const TaskSchema = new mongoose.Schema(
+export interface TaskDocument extends Document {
+  title: string;
+  description?: string | null;
+  status: TaskStatus;
+  startDate: Date | null;
+  endDate: Date | null;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+const TaskSchema = new Schema<TaskDocument>(
   {
     title: { type: String, required: true },
     description: { type: String },
@@ -16,4 +26,7 @@ const TaskSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-export const Task = mongoose.model("Task", TaskSchema);
+export const Task: Model<TaskDocument> = model<TaskDocument>(
+  "Task",
+  TaskSchema
+);

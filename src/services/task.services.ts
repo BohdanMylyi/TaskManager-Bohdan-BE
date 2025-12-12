@@ -1,21 +1,24 @@
-import { TaskQueryParams } from "@controllers/controllers.utils";
-import { ITask } from "@interfaces/interfaces.task";
-import { SortingValues } from "@enums/task.enums";
 import { Task } from "@models/model.task";
-
-interface TaskDocument extends ITask, Document {}
+import type { TaskDocument } from "@interfaces/interfaces.task";
+import { TaskQueryParams } from "@controllers/controllers.utils";
+import { SortingValues } from "@enums/task.enums";
 
 interface TasksResult {
-  tasks: TaskDocument;
+  tasks: TaskDocument[];
   total: number;
   totalPages: number;
   page: number;
   limit: number;
 }
 
-export const getTasksFromDB = async ({ page, limit, sortBy, order }: TaskQueryParams): Promise<TasksResult> => {
+export const getTasksFromDB = async ({
+  page,
+  limit,
+  sortBy,
+  order,
+}: TaskQueryParams): Promise<TasksResult> => {
   const sortOrder = order === SortingValues.asc ? 1 : -1;
-  
+
   const [tasks, total] = await Promise.all([
     Task.find({})
       .sort({ [sortBy]: sortOrder })
